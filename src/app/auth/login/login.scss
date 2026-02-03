@@ -1,0 +1,78 @@
+.login-wrapper {
+  height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(255,255,255,0.08), transparent);
+}
+
+.login-card {
+  width: 360px;
+  padding: 32px;
+  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.35);
+  animation: slideUp .8s ease;
+}
+
+.title {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #dcdcdc;
+  margin-bottom: 24px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.login-btn {
+  width: 100%;
+  height: 46px;
+  font-size: 16px;
+}
+
+.register-text {
+  margin-top: 18px;
+  text-align: center;
+  color: #ddd;
+
+  span {
+    color: #90caf9;
+    cursor: pointer;
+    font-weight: 500;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile friendly */
+@media (max-width: 480px) {
+  .login-card {
+    width: 90%;
+  }
+}

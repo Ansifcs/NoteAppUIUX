@@ -1,0 +1,76 @@
+.dashboard-wrapper {
+  min-height: 100vh;
+  padding: 24px;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  position: relative;
+}
+
+.logout-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: #fff;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.note-card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 16px;
+  transition: transform .3s;
+
+  &:hover {
+    transform: translateY(-6px);
+  }
+
+  .badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+
+    &.public {
+      background: rgba(144,202,249,.3);
+      color: #90caf9;
+    }
+
+    &.private {
+      background: rgba(255,82,82,.3);
+      color: #ff5252;
+    }
+  }
+
+  .actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 12px;
+    mat-icon {
+      cursor: pointer;
+    }
+  }
+}
+
+.fab-add {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  background-color: #000; // black for Add button
+  color: #fff;
+}
+
+.fab-file {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  background-color: #FFD700; // gold/yellow like real file
+  color: #000;
+}

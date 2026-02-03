@@ -1,0 +1,56 @@
+<div class="register-wrapper">
+  <div class="overlay"></div>
+
+  <mat-card class="register-card">
+    <h1 class="title">Create Account ✨</h1>
+    <p class="subtitle">Start managing your notes smartly</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name">
+        <mat-icon matSuffix>person</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email">
+        <mat-icon matSuffix>mail</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          [type]="hidePassword ? 'password' : 'text'"
+          formControlName="password"
+        >
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="hidePassword = !hidePassword"
+        >
+          <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <button
+        mat-raised-button
+        color="primary"
+        class="register-btn"
+        type="submit"
+      >
+        Register
+      </button>
+
+    </form>
+
+    <p class="login-text">
+      Already have an account?
+      <span (click)="login()">Login</span>
+    </p>
+  </mat-card>
+</div>
+

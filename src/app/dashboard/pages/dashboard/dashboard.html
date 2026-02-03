@@ -1,0 +1,35 @@
+<div class="dashboard-wrapper">
+  <!-- Logout top-right -->
+  <button mat-icon-button class="logout-btn" (click)="logout()">
+    <mat-icon>logout</mat-icon>
+  </button>
+
+  <h2>{{ showMyNotes ? 'My Notes' : 'Published Notes' }}</h2>
+
+  <div class="notes-grid">
+    <mat-card *ngFor="let note of notes" class="note-card">
+      <h3>{{ note.title }}</h3>
+      <p>{{ note.content }}</p>
+
+      <span class="badge"
+            [class.public]="note.isPublic"
+            [class.private]="!note.isPublic">
+        {{ note.isPublic ? 'Public' : 'Private' }}
+      </span>
+
+      <div class="actions">
+        <mat-icon *ngIf="showMyNotes" (click)="deleteNote(note._id!)">delete</mat-icon>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Add Note Button -->
+  <button mat-fab class="fab-add" (click)="openAddNote()">
+    <mat-icon>add</mat-icon>
+  </button>
+
+  <!-- My Notes / File Button -->
+  <button mat-fab class="fab-file" (click)="toggleNotes()">
+    <mat-icon>folder</mat-icon>
+  </button>
+</div>
