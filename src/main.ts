@@ -5,13 +5,16 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { routes } from './app/app.routes';
 import { App } from './app/app';
 import { jwtInterceptor } from './app/core/interceptors/jwt-interceptor';
+import { provideAnimations } from '@angular/platform-browser/animations';
+
 
 bootstrapApplication(App, {
   providers: [
     provideRouter(routes),
     provideHttpClient(
       withInterceptors([jwtInterceptor])
-    )
+          
+    ), provideAnimations()
   ]
 });
 
