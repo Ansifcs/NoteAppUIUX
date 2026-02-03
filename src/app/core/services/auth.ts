@@ -6,7 +6,7 @@ import { Router } from '@angular/router';
   providedIn: 'root',
 })
 export class Auth {
-  private API ='https://noteappbackend-t241.onrender.com/api/auth';
+  private API ='https://noteappbackend-2-msi3.onrender.com/api/auth';
   private TOKEN_KEY = 'token';
 
   constructor(private router: Router,private http:HttpClient) {}

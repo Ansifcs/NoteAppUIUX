@@ -8,7 +8,7 @@ import { Notemodel } from '../model/interface';
   providedIn: 'root',
 })
 export class NoteService {
-  private API =  'https://noteappbackend-t241.onrender.com/api/notes';
+  private API =  'https://noteappbackend-2-msi3.onrender.com/api/notes';
 
   constructor(private http: HttpClient) {}
 
